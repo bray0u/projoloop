@@ -1,0 +1,33 @@
+.column-border {
+  position: relative;
+  z-index: 5;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.column-border::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  border-radius: 1px;
+}
+
+.column-border:hover::after {
+  background: var(--line-strong);
+}
+
+.column-border:focus-visible {
+  outline: none;
+}
+
+.column-border:focus-visible::after {
+  background: var(--focus);
+}
+
+.column-border[data-dragging]::after {
+  background: var(--selected);
+}

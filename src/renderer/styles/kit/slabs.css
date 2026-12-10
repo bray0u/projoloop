@@ -1,0 +1,118 @@
+.slab {
+  gap: 1px;
+  padding: var(--recess-margin);
+  border-radius: var(--radius-slab);
+}
+
+.edge-t {
+  --slab-t: 0px;
+}
+
+.edge-r {
+  --slab-r: 0px;
+}
+
+.edge-b {
+  --slab-b: 0px;
+}
+
+.edge-l {
+  --slab-l: 0px;
+}
+
+.edge-t.edge-l {
+  --slab-tl: var(--radius-slab-part);
+}
+
+.edge-t.edge-r {
+  --slab-tr: var(--radius-slab-part);
+}
+
+.edge-b.edge-r {
+  --slab-br: var(--radius-slab-part);
+}
+
+.edge-b.edge-l {
+  --slab-bl: var(--radius-slab-part);
+}
+
+.slab .slab-part {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: var(--face);
+  border: 0;
+  border-radius: var(--slab-tl, 0) var(--slab-tr, 0) var(--slab-br, 0)
+    var(--slab-bl, 0);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 11%);
+}
+
+.slab .slab-part:hover {
+  filter: brightness(1.12);
+}
+
+.slab .slab-part:active {
+  box-shadow: var(--relief-held);
+}
+
+.slab .slab-part[aria-pressed='true'],
+.slab .slab-part:has(input:checked) {
+  filter: none;
+}
+
+.slab .slab-part[aria-pressed='true']::before,
+.slab .slab-part:has(input:checked)::before,
+.slab .slab-part.waiting::before {
+  --groove-inset: calc(var(--recess-margin) - 1px);
+
+  position: absolute;
+  inset: var(--slab-t, var(--groove-inset)) var(--slab-r, var(--groove-inset))
+    var(--slab-b, var(--groove-inset)) var(--slab-l, var(--groove-inset));
+  z-index: -1;
+  content: '';
+  border: var(--chosen-line) solid var(--selected);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.slab .slab-part.waiting::before {
+  border: 1px dashed var(--live);
+}
+
+.slab .slab-part:focus-visible {
+  z-index: 1;
+  outline-offset: -3px;
+}
+
+.slab .slab-part[aria-disabled='true'] {
+  opacity: 1;
+  filter: none;
+}
+
+.slab .button-group {
+  display: flex;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.slab .button-slab {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 0 0 var(--slab-br, 0) var(--slab-bl, 0);
+  outline: 0;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 11%);
+}
+
+.slab .button-slab button:is(:first-child, :last-of-type, button) {
+  flex: 1;
+  padding-inline: 0;
+  border-radius: 0;
+}
+
+:root[data-theme='contrast'] .slab .slab-part,
+:root[data-theme='contrast'] .slab .button-slab {
+  box-shadow: 0 0 0 1px var(--control-outline);
+}

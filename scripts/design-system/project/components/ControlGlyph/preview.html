@@ -1,0 +1,17 @@
+<!-- @dsCard group="Signs" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ControlGlyph</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const list = [{type:'button',index:0},{type:'button',index:1},{type:'button',index:2},{type:'button',index:3},{type:'button',index:4},{type:'button',index:6},{type:'button',index:12},{type:'axis',index:0},{type:'key',code:'Space'},{type:'note',channel:1,number:36},{type:'cc',channel:1,number:7},{type:'osc',address:'/a'}];
+const row = (size, connected) => h('div', {className:'row'}, list.map((c,i) => h(P.ControlGlyph, {key:i, control:c, size, connected})));
+const App = () => h('div', {className:'stack'}, h(P.GlyphDefs), row('row', true), row('bind', true), row('tile', false));
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

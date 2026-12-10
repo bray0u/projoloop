@@ -1,0 +1,71 @@
+.restore-split {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.restore-list {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.restore-list ul,
+.restore-changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.restore-time {
+  display: inline-block;
+  width: 76px;
+  font-weight: 600;
+}
+
+.restore-counts {
+  color: var(--text-muted);
+}
+
+.restore-line[aria-pressed='true'] .restore-counts {
+  color: inherit;
+  font-weight: 400;
+}
+
+.restore-counts.problem {
+  color: var(--warning);
+}
+
+.restore-since {
+  padding: var(--space-4);
+  background: var(--surface-inner);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+.restore-change {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 3px var(--space-2);
+}
+
+.restore-sign {
+  flex: none;
+  width: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.restore-sign.added {
+  color: var(--ok);
+}
+
+.restore-sign.removed {
+  color: var(--danger-text);
+}
+
+.restore-sign.changed,
+.restore-where {
+  color: var(--text-muted);
+}

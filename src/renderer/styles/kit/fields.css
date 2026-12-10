@@ -1,0 +1,208 @@
+input[type='text'],
+input[type='number'],
+.text-box,
+.select-box,
+.card-search {
+  background: var(--inset);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--relief-sunk);
+}
+
+input[type='text'],
+input[type='number'],
+.text-box {
+  min-width: 0;
+  min-height: var(--control-height);
+  box-sizing: border-box;
+  padding: var(--pad) var(--space-3);
+  font: inherit;
+  color: var(--text);
+}
+
+input[type='number'] {
+  font-family: var(--mono);
+}
+
+.text-box {
+  width: 100%;
+  resize: vertical;
+}
+
+.field-tall {
+  align-items: start;
+}
+
+.field-checks {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.field-checks > .field-check {
+  margin: 0;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+input[type='radio'] {
+  accent-color: var(--selected);
+}
+
+fieldset {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-1);
+  color: var(--text-muted);
+}
+
+.field-group {
+  margin-bottom: var(--space-3);
+}
+
+.field,
+.field-line {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.field-group > .field {
+  margin-bottom: 0;
+}
+
+.field > .button-group {
+  justify-self: start;
+}
+
+.field input[type='text'],
+.field input[type='range'] {
+  width: 100%;
+}
+
+.unit-box {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.unit-box input[type='text'] {
+  width: 100%;
+  padding-right: calc(var(--space-3) + var(--unit-chars) * 7px + 5px);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-box .unit {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: var(--text-s);
+  pointer-events: none;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow:
+    var(--relief-sunk),
+    0 0 0 1px var(--danger);
+}
+
+.field-check {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: start;
+  gap: var(--space-2);
+  margin-left: calc(var(--label-width) + var(--space-3));
+}
+
+.field-problem {
+  margin: var(--space-1) 0 0 calc(var(--label-width) + var(--space-3));
+  color: var(--danger-text);
+  font-size: var(--text-s);
+}
+
+.code-box {
+  display: flex;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--inset);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--relief-sunk);
+  font: 400 var(--text-s) / 18px var(--mono);
+}
+
+.code-nums,
+.code-marks {
+  margin: 0;
+  padding: var(--space-3) 0;
+  white-space: pre;
+  font: inherit;
+}
+
+.code-nums {
+  flex: none;
+  min-width: 34px;
+  height: max-content;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-right: var(--space-3);
+  text-align: right;
+  color: var(--text-muted);
+  border-right: 1px solid var(--line);
+}
+
+.code-nums span,
+.code-marks span {
+  display: block;
+  height: 18px;
+}
+
+.code-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.code-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.code-box .bad {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+.code-text {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto hidden;
+  font: inherit;
+  color: var(--text);
+  white-space: pre;
+  resize: none;
+  background: transparent;
+  border: 0;
+}

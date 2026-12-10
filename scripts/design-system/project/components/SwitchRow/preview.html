@@ -1,0 +1,16 @@
+<!-- @dsCard group="Setting rows" height=80 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SwitchRow</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => { const [a,setA] = React.useState(true);
+  return h('div', {style:{width:420}}, h(P.SwitchRow, {label:'Visible', checked:a, onChange:setA, actions:h(P.RowIcon,{source:'controller',set:false,'aria-label':'Bind a control'},h(P.BindIcon))})); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

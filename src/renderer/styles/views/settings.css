@@ -1,0 +1,279 @@
+.dialog.modal.settings {
+  max-width: 1040px;
+}
+
+.settings-layout {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+
+.settings-list {
+  flex: 1 1 230px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border-right: 1px solid var(--line);
+}
+
+.settings-list .region-heading {
+  padding: var(--space-1) var(--space-3);
+}
+
+.settings-list .region-heading:not(:first-child) {
+  padding-top: var(--space-4);
+}
+
+.btn.settings-tab {
+  text-align: left;
+}
+
+.settings-shown {
+  display: flex;
+  flex: 999 1 480px;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 520px;
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-5);
+}
+
+.settings-onair {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--live);
+  border-radius: var(--radius-l);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.settings-section > * {
+  margin-block: 0;
+}
+
+.settings-head.with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--pad-wide);
+}
+
+.settings-head h4 {
+  margin: 0;
+  font: 700 var(--text-l) var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.settings-head p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.settings-label {
+  margin: 0;
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.settings-well {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad-wide);
+  padding: var(--space-4);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--relief-sunk);
+}
+
+.settings-well > * {
+  margin-block: 0;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings-section > .setting {
+  --label-width: 190px;
+}
+
+.settings-section .field-problem,
+.settings-section > .field-check {
+  margin-left: 0;
+}
+
+.quality-sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.settings-well.beat-manual {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.beat-large {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.beat-large input[type='text'] {
+  width: 150px;
+  padding: var(--space-1) var(--space-3);
+  font: 600 34px var(--mono);
+  color: var(--text);
+  text-align: center;
+}
+
+.beat-large .field-problem {
+  margin: 0;
+}
+
+.beat-tap-large .btn-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.beat-now {
+  font-family: var(--mono);
+}
+
+.beat-now.locked {
+  color: var(--ok);
+}
+
+.beat-now.warn {
+  color: var(--warning);
+}
+
+.midi-clock-connect {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.beat-confidence {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.beat-percent {
+  font-family: var(--mono);
+}
+
+.beat-shift {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.settings-part {
+  margin: var(--space-2) 0 calc(-1 * var(--space-2));
+}
+
+.settings-setup strong {
+  color: var(--text);
+}
+
+.settings-add-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.audio-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--pad-wide);
+}
+
+.audio-card-head .state-line {
+  margin: 0;
+}
+
+.audio-card-gap {
+  flex: 1;
+}
+
+.audio-name {
+  margin: 0;
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.audio-name-box input[type='text'] {
+  width: 180px;
+}
+
+.audio-meters {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pad) var(--space-3);
+  color: var(--text-muted);
+}
+
+.audio-meter {
+  display: contents;
+}
+
+.audio-meter meter {
+  width: 100%;
+}
+
+.phones-count {
+  font-size: var(--text-m);
+  color: var(--text);
+}
+
+.phone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.phone-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.phone-qr {
+  flex: none;
+  width: 208px;
+  height: 208px;
+  background: var(--white);
+  border-radius: var(--radius-s);
+  forced-color-adjust: none;
+}
+
+.phone-address {
+  flex: 1 1 200px;
+  font: 400 var(--text-s) var(--mono);
+  overflow-wrap: anywhere;
+  user-select: text;
+}

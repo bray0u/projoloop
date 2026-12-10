@@ -1,0 +1,16 @@
+.record-dot {
+  margin-right: var(--space-2);
+  font-size: 0.9em;
+  color: var(--danger);
+  opacity: 0.7;
+}
+
+.record-dot.lit {
+  opacity: 1;
+  text-shadow: 0 0 var(--space-2) var(--danger);
+}
+
+.record-time {
+  font: 600 var(--text-m) var(--mono);
+  font-variant-numeric: tabular-nums;
+}

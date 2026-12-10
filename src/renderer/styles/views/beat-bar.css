@@ -1,0 +1,175 @@
+.beat-bar {
+  --beat-slot-width: 170px;
+  position: relative;
+}
+
+.beat-bar.tap-held {
+  display: grid;
+  grid-template-columns: auto var(--beat-slot-width) auto;
+}
+
+.beat-bar.tap-held .beat-slot {
+  grid-area: 1 / 2 / 2 / 4;
+  width: auto;
+}
+
+.beat-bar.tap-held .beat-tap {
+  grid-area: 1 / 3;
+}
+
+.btn.beat-control {
+  display: flex;
+  align-items: center;
+  gap: var(--pad-wide);
+  width: 232px;
+  text-align: left;
+  background: var(--inset);
+  border-color: var(--line-strong);
+  border-radius: var(--radius-l);
+  box-shadow: var(--relief-sunk);
+}
+
+.beat-slot {
+  flex: none;
+  width: var(--beat-slot-width);
+}
+
+.btn.beat-start {
+  padding-inline: 0;
+  font-weight: 600;
+}
+
+.btn.beat-state {
+  justify-content: center;
+  padding-inline: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.btn.beat-state.ok {
+  color: var(--ok);
+}
+
+.btn.beat-state.warn {
+  color: var(--warning);
+}
+
+.beat-state-confidence {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin-left: var(--space-2);
+  font: 600 var(--text-xs) var(--mono);
+  color: var(--text-muted);
+}
+
+.btn.beat-tap.lit,
+.btn.beat-tap-large.lit {
+  color: var(--text-on-light);
+  background: var(--selected);
+  border-color: var(--selected);
+  box-shadow: none;
+}
+
+.beat-tap-held {
+  display: contents;
+  visibility: hidden;
+}
+
+.btn.beat-tap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.beat-tempo {
+  flex: none;
+  width: 76px;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.beat-position {
+  flex: none;
+  width: 60px;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.beat-dots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.beat-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.beat-dots span.on {
+  background: var(--selected);
+  /* stylelint-disable-next-line function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  box-shadow: 0 0 6px rgb(246 196 83 / 50%);
+}
+
+.beat-dots span.on:first-child {
+  box-shadow:
+    0 0 0 2px var(--inset),
+    0 0 0 3px var(--selected);
+}
+
+.confidence-meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  vertical-align: middle;
+}
+
+.confidence-meter span {
+  width: 3px;
+  background: var(--line);
+  border-radius: 1px;
+}
+
+.confidence-meter span:nth-child(1) {
+  height: 4px;
+}
+.confidence-meter span:nth-child(2) {
+  height: 6px;
+}
+.confidence-meter span:nth-child(3) {
+  height: 8px;
+}
+.confidence-meter span:nth-child(4) {
+  height: 10px;
+}
+.confidence-meter span:nth-child(5) {
+  height: 12px;
+}
+
+.confidence-meter span.on {
+  background: var(--ok);
+}
+
+.confidence-meter.untrusted span.on {
+  background: var(--text-muted);
+}
+
+.confidence-meter span.threshold {
+  box-shadow: -2px 0 0 -1px var(--line-strong);
+}
+
+@media (max-width: 1279px) {
+  .beat-position {
+    display: none;
+  }
+
+  .btn.beat-control {
+    width: 162px;
+  }
+}

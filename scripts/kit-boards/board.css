@@ -1,0 +1,274 @@
+.k-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  font: var(--text-m) / 1.4 var(--font);
+  color: var(--text);
+  background: var(--ground);
+}
+
+.k-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.k-title {
+  margin: 0;
+  font: 700 20px var(--display);
+}
+
+.k-mod {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-module);
+  box-shadow: var(--relief-module);
+}
+
+.k-mod > h2 {
+  margin: 0;
+  font: 600 var(--text-s) var(--font);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.k-cap {
+  max-width: 96ch;
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.k-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: stretch;
+}
+
+.k-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.k-cell.k-full {
+  flex: 1 1 100%;
+  align-items: stretch;
+}
+
+.k-sample {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  max-width: 100%;
+}
+
+.k-in {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.k-in > p {
+  margin: 0;
+}
+
+.k-box {
+  width: 386px;
+}
+
+.k-wide {
+  width: 600px;
+}
+
+.k-full {
+  width: 100%;
+}
+
+.k-box > .k-in,
+.k-wide > .k-in,
+.k-full > .k-in {
+  flex: 1 1 auto;
+}
+
+.k-tops .k-sample {
+  align-items: flex-start;
+}
+
+.k-fills .k-sample {
+  align-items: stretch;
+}
+
+.k-fills .k-in,
+.k-fills .k-stage {
+  display: grid;
+}
+
+.k-lab {
+  flex: none;
+  min-height: 1.4em;
+  font-size: var(--text-s);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.k-code {
+  flex: none;
+  min-height: 1.4em;
+  font: 400 var(--text-xs) / 1.4 var(--mono);
+  color: var(--text-muted);
+}
+
+.k-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+.k-stage .modal-backdrop {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+}
+
+.k-open {
+  min-height: 176px;
+}
+
+.k-open.k-tall {
+  min-height: 236px;
+}
+
+.k-open .select-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+
+.scene-thumb {
+  display: inline-block;
+  flex: none;
+  width: 32px;
+  height: 20px;
+  background: var(--inset);
+  border-radius: 3px;
+}
+
+.k-t1 {
+  background: linear-gradient(135deg, #3a3320 0 50%, #f6c453 50% 100%);
+}
+
+.k-t2 {
+  background: linear-gradient(90deg, #1e2a3a, #5aa2f2);
+}
+
+.k-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.k-swatch {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.k-chip {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.k-swatch > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-relief {
+  width: 120px;
+  height: 64px;
+  background: var(--face);
+  border-radius: var(--radius-l);
+}
+
+.k-relief.k-sunk {
+  background: var(--inset);
+}
+
+.k-relief.k-round {
+  width: 64px;
+  background: var(--handle);
+  border-radius: 50%;
+}
+
+.k-bar {
+  height: 12px;
+  background: var(--selected);
+  border-radius: 2px;
+}
+
+.k-corner {
+  width: 64px;
+  height: 44px;
+  background: var(--face);
+  border: 1px solid var(--line-strong);
+}
+
+.k-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px 10px;
+}
+
+.k-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+
+.k-icon > span:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.k-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 320px;
+  max-width: 100%;
+}
+
+.k-part {
+  min-height: 56px;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}

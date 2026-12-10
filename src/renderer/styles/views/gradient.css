@@ -1,0 +1,193 @@
+.stops {
+  margin: var(--space-4) 0 0;
+}
+
+.gradient-bar {
+  height: 28px;
+  box-sizing: border-box;
+  /* stylelint-disable color-no-hex -- a picture: these colors are the content, not the theme */
+  background:
+    var(--gradient),
+    repeating-conic-gradient(#808080 0 25%, #b0b0b0 0 50%) 0 0 / 12px 12px;
+  /* stylelint-enable color-no-hex */
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--relief-sunk);
+}
+
+.gradient-handles {
+  position: relative;
+  height: 24px;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  margin: 2px 9px var(--space-3);
+}
+
+.gradient-handle {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 22px;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- an offset of half this part, to center it */
+  margin-left: -9px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: grab;
+}
+
+.gradient-handle::before,
+.gradient-handle::after {
+  content: '';
+  position: absolute;
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+}
+
+.gradient-handle::before {
+  inset: 0;
+  background: var(--line-strong);
+}
+
+.gradient-handle::after {
+  inset: 2px;
+  background: var(--sample);
+}
+
+.gradient-handle[aria-pressed='true']::before {
+  background: var(--selected);
+}
+
+.stop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.stop-name {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.curves-editor {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.curves-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.curves-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.curves-dot-red {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  background: #e5484d;
+}
+
+.curves-dot-green {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  background: #3dd68c;
+}
+
+.curves-dot-blue {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  background: #3e8ef7;
+}
+
+.curves-dot-alpha {
+  /* stylelint-disable color-no-hex -- a picture: these colors are the content, not the theme */
+  background: repeating-conic-gradient(#808080 0 25%, #d0d0d0 0 50%) 0 0 / 6px
+    6px;
+  /* stylelint-enable color-no-hex */
+}
+
+.curves-graph {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.curves-frame {
+  fill: var(--inset);
+  stroke: var(--line-strong);
+  stroke-width: 0.5;
+}
+
+.curves-grid line,
+.curves-identity {
+  stroke: var(--line);
+  stroke-width: 0.3;
+}
+
+.curves-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.9;
+}
+
+.curves-line-red {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  stroke: #e5484d;
+}
+
+.curves-line-green {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  stroke: #3dd68c;
+}
+
+.curves-line-blue {
+  /* stylelint-disable-next-line color-no-hex -- a picture: these colors are the content, not the theme */
+  stroke: #3e8ef7;
+}
+
+.curves-point {
+  fill: var(--face);
+  stroke: var(--text);
+  stroke-width: 0.8;
+  cursor: grab;
+}
+
+.curves-point:focus-visible {
+  stroke: var(--focus);
+  outline: none;
+}
+
+.lut-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lut-file > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lut-file svg {
+  flex: none;
+  color: var(--danger-text);
+}
+
+.lut-file-none {
+  color: var(--text-muted);
+}
+
+.second-missing {
+  display: inline-flex;
+  color: var(--danger-text);
+}

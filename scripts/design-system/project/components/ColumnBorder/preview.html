@@ -1,0 +1,16 @@
+<!-- @dsCard group="Containers" height=130 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ColumnBorder</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => { const [w,setW] = React.useState(200); const cols = {layers:w};
+  return h('div', {style:{display:'flex', height:90}}, h('div', {className:'module', style:{width:w, padding:12}}, 'Layers · ' + w + 'px'), h(P.ColumnBorder, {column:'layers', at:'left', shown:{...cols, folded:false, min:{layers:120}, max:{layers:420}, defaults:{layers:200}}, onLive:setW, onResize:x=>setW(x ?? 200)}), h('div', {className:'module', style:{width:200, padding:12}}, 'Center')); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

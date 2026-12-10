@@ -1,0 +1,508 @@
+.map-view {
+  display: grid;
+  grid-template-columns:
+    var(--map-outputs-width) var(--map-inspector-width)
+    minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'protected protected protected'
+    'outputs inspector canvas';
+  gap: var(--space-4);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4) 0 0;
+}
+
+.map-view > .map-outputs,
+.map-view > .map-inspector,
+.map-view > .map-canvas-panel {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.map-view > .map-outputs {
+  border-left: 0;
+  border-top-left-radius: 0;
+}
+
+.map-view > .map-canvas-panel {
+  border-right: 0;
+  border-top-right-radius: 0;
+}
+
+.map-view > .column-border {
+  justify-self: start;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- an offset of half this part, to center it */
+  margin-left: calc(var(--space-4) / -2 - 4px);
+}
+
+.map-view > .column-border-map-outputs {
+  grid-area: inspector;
+}
+
+.map-view > .column-border-map-inspector {
+  grid-area: canvas;
+}
+
+.map-protected {
+  grid-area: protected;
+  margin: 0 var(--space-5);
+  color: var(--warning);
+}
+
+.live-edit-badge {
+  padding: 1px var(--space-2);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-on-light);
+  background: var(--live);
+  border-radius: var(--radius-s);
+}
+
+.plain-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.map-outputs {
+  grid-area: outputs;
+}
+
+.map-output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--relief-sunk);
+}
+
+.panel .map-output ul {
+  margin: 0;
+  padding: 0;
+}
+
+.map-output-line {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  overflow: visible;
+  white-space: normal;
+  border-radius: var(--radius-s);
+}
+
+.map-output-line[aria-pressed='true'] .map-output-top strong {
+  color: var(--selected);
+}
+
+.map-output-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.map-output-display,
+.output-pattern {
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.output-pattern {
+  color: var(--live);
+}
+
+.map-output-line .live-edit-badge {
+  align-self: flex-start;
+}
+
+.output-state {
+  font-size: var(--text-s);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.state-projecting,
+.state-starting {
+  color: var(--selected);
+}
+
+.state-review {
+  color: var(--warning);
+}
+
+.state-failed,
+.state-not-connected {
+  color: var(--danger-text);
+}
+
+.row.list-surface {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.list-surface-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.list-surface-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-surface-scene {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  font-size: var(--text-s);
+  font-weight: 400;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+
+.list-mask-sign {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 16px;
+  color: var(--text-muted);
+}
+
+.map-adds {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.map-adds .btn {
+  align-self: flex-start;
+}
+
+.map-canvas-panel {
+  grid-area: canvas;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4);
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: var(--control-height);
+}
+
+.map-toolbar-name {
+  margin: 0;
+}
+
+.map-toolbar-gap {
+  flex: 1;
+}
+
+.map-toolbar .note {
+  margin: 0;
+}
+
+.map-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.map-inspector {
+  grid-area: inspector;
+}
+
+.scene-thumb {
+  flex: none;
+  display: inline-block;
+  width: 32px;
+  height: 20px;
+  object-fit: cover;
+  background: var(--inset);
+  border-radius: 3px;
+}
+
+.map-corners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.map-corners-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.map-corners-head .region-heading,
+.map-corners .note {
+  margin: 0;
+}
+
+.map-corners-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.corner-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 96px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.corner-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+}
+
+.corner-box input[type='text'] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+.corner-box .field-problem {
+  grid-column: 1 / -1;
+}
+
+.map-mesh,
+.map-blend,
+.map-blend-edge,
+.map-blend-off {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.map-mesh .region-heading,
+.map-blend .region-heading {
+  margin: 0;
+}
+
+.map-blend-edge,
+.map-blend-off {
+  margin: 0;
+}
+
+.corner-letter {
+  cursor: default;
+}
+
+.shape-valid {
+  color: var(--ok);
+}
+
+.map-scene-size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.map-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  clip-path: inset(calc(-1 * (var(--space-3) + 2px)));
+}
+
+.map-frame {
+  position: relative;
+  flex: none;
+}
+
+.map-canvas,
+.map-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-canvas {
+  background: var(--black);
+  outline: 1px solid var(--line);
+}
+
+.map-overlay {
+  overflow: visible;
+  touch-action: none;
+}
+
+.map-surface {
+  fill: transparent;
+  stroke: var(--ink, var(--line-strong));
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+  cursor: move;
+}
+
+.map-surface.selected {
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.map-surface.shaped,
+.map-surface.shaped.selected {
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+.map-shape {
+  fill: transparent;
+  stroke: var(--ink, var(--line-strong));
+  stroke-width: 3;
+  cursor: move;
+}
+
+.map-shape-point,
+.map-mask-point {
+  fill: var(--bg);
+  stroke: var(--selected);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.map-blend-line {
+  stroke: var(--selected);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.map-blend-knob {
+  fill: var(--bg);
+  stroke: var(--selected);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.map-blend-label {
+  fill: var(--selected);
+  font-size: var(--text-s);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.map-mask {
+  fill: transparent;
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+  cursor: move;
+}
+
+.map-mask.selected {
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+.map-mask-point {
+  stroke: var(--text);
+}
+
+.map-shape.invalid,
+.map-mask.invalid {
+  stroke: var(--danger);
+  stroke-dasharray: 2 2;
+}
+
+.map-frame:focus {
+  outline: none;
+}
+
+.map-draw-area {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.map-draft,
+.map-rubber {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.map-rubber {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.map-draw-first {
+  fill: var(--selected);
+  stroke: var(--text);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.map-surface.invalid {
+  stroke: var(--danger);
+  stroke-dasharray: 2 2;
+}
+
+.map-handle {
+  fill: var(--bg);
+  stroke: var(--selected);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.map-grid polyline {
+  fill: none;
+  stroke: var(--ink, var(--line-strong));
+  stroke-width: 1;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.map-shape-point:focus-visible,
+.map-mask-point:focus-visible,
+.map-handle:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 3;
+}

@@ -1,0 +1,217 @@
+ol.playlist-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries-part {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.entries-part:first-child {
+  margin-top: 0;
+}
+
+.entries-part h4 {
+  flex: 1;
+}
+
+.collapsible-head .entry-count {
+  font: var(--text-s) var(--mono);
+  color: var(--text-muted);
+}
+
+.entries-part .entry-count,
+.entries-part .part-sign {
+  display: inline-flex;
+  font: var(--text-s) var(--mono);
+  color: var(--text-muted);
+}
+
+.playlist-entries li.on-screen .entry {
+  font-weight: 600;
+  color: var(--selected);
+  background: color-mix(in srgb, var(--raised) 85%, var(--selected));
+}
+
+.playlist-entries li.on-screen .entry-number {
+  display: inline-flex;
+  justify-content: flex-end;
+  color: var(--selected);
+}
+
+.grip-room {
+  flex: none;
+  width: 12px;
+}
+
+ol.playlist-entries.played {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--line-frame);
+}
+
+ol.playlist-entries.played .entry {
+  opacity: 0.55;
+}
+
+.entries-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  font-size: var(--text-s);
+  color: var(--focus-strong);
+  background: color-mix(in srgb, var(--surface) 92%, var(--focus));
+  border: 2px dashed var(--focus);
+  border-radius: var(--radius);
+}
+
+.entries-drop.drop-before {
+  border-style: solid;
+}
+
+.entry .button-group {
+  padding: 2px;
+}
+
+.entry .button-slab button {
+  min-height: 22px;
+}
+
+.playlist-entries li {
+  position: relative;
+}
+
+.playlist-entries li.drop-before {
+  box-shadow: 0 -2px 0 0 var(--selected);
+}
+
+.playlist-entries li.drop-after {
+  box-shadow: 0 2px 0 0 var(--selected);
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-1);
+  background: var(--raised);
+  border-radius: var(--radius);
+}
+
+.playlist-entries li:hover .entry,
+.playlist-entries li:has(:focus-visible) .entry {
+  background: color-mix(in srgb, var(--raised) 88%, var(--white));
+}
+
+.entry-number {
+  display: inline-flex;
+  justify-content: flex-end;
+  flex: none;
+  min-width: 18px;
+  font: var(--text-s) var(--mono);
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.entry-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry .field,
+.entry label {
+  flex: none;
+}
+
+.entry-card {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 240px;
+  padding: var(--space-2);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  /* stylelint-disable-next-line function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  box-shadow: 8px 10px 22px rgb(0 0 0 / 50%);
+  pointer-events: none;
+}
+
+.entry-card img {
+  width: 100%;
+  max-height: 140px;
+  object-fit: contain;
+  background: var(--black);
+  border-radius: var(--radius-s);
+}
+
+.playlist-entries li.skipped .entry-number,
+.playlist-entries li.skipped .entry-name {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+button.entry-open {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.playlist-entries li.opened > .entry {
+  background: var(--pressed);
+}
+
+.entry-values {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  margin: var(--space-1) 0 var(--space-2) 36px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--inset);
+  border-radius: var(--radius);
+}
+
+.entry-values .setting-row {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+
+.setting-label-mark {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+button.own-dot {
+  flex: none;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 0 var(--space-2);
+  padding: 0;
+  background: var(--line-strong);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.playlist-entries li.gone .entry-name {
+  color: var(--warning);
+}

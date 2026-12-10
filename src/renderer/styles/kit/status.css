@@ -1,0 +1,69 @@
+.status-badge {
+  display: inline-block;
+  padding: 1px var(--space-2);
+  font-size: var(--text-s);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  white-space: nowrap;
+}
+
+.status-badge.ok {
+  color: var(--ok);
+  border-color: currentColor;
+}
+
+.status-badge.off {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.status-badge.problem {
+  color: var(--danger-text);
+  border-color: currentColor;
+}
+
+.state-line {
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.state-line.ok {
+  color: var(--ok);
+}
+
+.state-line.off,
+.state-line.problem {
+  color: var(--danger-text);
+}
+
+.hint,
+.note {
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.note {
+  margin: var(--space-2) 0;
+}
+
+.hint.warns {
+  color: var(--warning);
+}
+
+.problem-text {
+  color: var(--danger-text);
+}
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font: 400 var(--text-s) / 1.5 var(--mono);
+  color: var(--danger-text);
+  list-style: none;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius);
+}

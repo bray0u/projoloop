@@ -1,0 +1,76 @@
+.dialog.modal.small {
+  max-width: 640px;
+}
+
+.modal-body {
+  min-height: 0;
+  padding: 0 var(--space-5) var(--space-4);
+  overflow: auto;
+}
+
+.dialog.modal.delete-dialog {
+  max-width: 520px;
+}
+
+.delete-body > p {
+  margin: 0 0 var(--space-2);
+}
+
+.delete-losses {
+  margin: var(--space-2) 0 var(--space-3);
+  padding-left: var(--space-5);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 40px var(--space-5);
+  background: rgb(10 11 13 / 72%);
+}
+
+.dialog.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 920px;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  border-color: var(--line-strong);
+}
+
+.modal-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+
+.modal-head .dialog-title {
+  margin: 0;
+}
+
+.modal-subtitle {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+}
+
+.btn.icon-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+
+.modal-body :where(p) {
+  margin: var(--space-4) 0;
+}

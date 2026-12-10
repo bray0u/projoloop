@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0}
+body{width:960px;height:288px;position:relative;overflow:hidden;background:var(--bg);color:var(--text)}
+svg{position:absolute;inset:0}
+rect{rx:var(--radius-module)}
+.amber{fill:var(--selected)} .mint{fill:var(--live-value)} .live{fill:var(--live)} .cream{fill:var(--text)}
+.face{fill:var(--face)}
+.words{position:absolute;left:32px;bottom:32px;max-width:420px}
+h1{margin:0;font:700 80px/.95 var(--font-display);letter-spacing:-.02em}
+p{margin:12px 0 0;font:400 13px/1.4 var(--font-sans);color:var(--text-muted)}
+</style>
+</head>
+<body>
+<!--
+blocks: selected 232x176, live-value 232x84, text 112x84, live 112x84, face pads
+arrangement: a flush pad slab, 4 columns x 3 rows from x=480, bleeding off the right edge, space-3 gutters
+pattern: tiles cut by radius-module, some merged two-wide: a dense, modular instrument of pads
+steps and radii: space-3 (8px) gutters, radius-module corners
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <rect class="amber" x="480" y="16" width="232" height="176"/>
+  <rect class="face" x="720" y="16" width="112" height="84"/>
+  <rect class="cream" x="840" y="16" width="136" height="84"/>
+  <rect class="mint" x="720" y="108" width="256" height="84"/>
+  <rect class="face" x="480" y="200" width="112" height="72"/>
+  <rect class="face" x="600" y="200" width="232" height="72"/>
+  <rect class="live" x="840" y="200" width="136" height="72"/>
+</svg>
+<div class="words">
+  <h1>Projoloop</h1>
+  <p>Compose and perform visuals that react to music.</p>
+</div>
+</body>
+</html>

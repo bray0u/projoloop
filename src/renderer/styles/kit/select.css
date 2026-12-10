@@ -1,0 +1,119 @@
+.select {
+  position: relative;
+  min-width: 0;
+}
+
+.select-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--control-height);
+  box-sizing: border-box;
+  padding: var(--pad) var(--space-3);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-box:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.select-box > svg,
+.select-list svg {
+  flex: none;
+}
+
+.select-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-list {
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.select-list [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--control-height);
+  box-sizing: border-box;
+  padding: 4px var(--space-2);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.select-list [role='option']:hover,
+.select-list [role='option']:focus-visible {
+  background: var(--raised);
+}
+
+.select-list .select-apart {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line);
+}
+
+.select-list [role='option'][aria-disabled='true'],
+.select-list [role='option'][aria-disabled='true']:hover,
+.select-list [role='option'][aria-disabled='true']:focus-visible {
+  color: var(--text-muted);
+  background: transparent;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pop-list {
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-top: var(--space-1);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.pop-list .select-list {
+  flex: none;
+  margin: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.pop-list-more {
+  --label-width: max-content;
+
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+}

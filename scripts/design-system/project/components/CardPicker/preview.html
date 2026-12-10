@@ -1,0 +1,18 @@
+<!-- @dsCard group="Containers" height=560 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CardPicker</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const cards = [{id:'blur',name:'Blur',group:'distort',about:'Softens the picture.',picture:'linear-gradient(135deg,#2fa5b8,#25282d)'},{id:'hue',name:'Hue shift',group:'color',about:'Turns every color.',picture:'linear-gradient(135deg,#d55181,#f6c453)'},{id:'pix',name:'Pixelate',group:'distort',about:'Large square pixels.',picture:'linear-gradient(135deg,#9085e9,#17191c)',badge:'Keeps a frame'}];
+const words = {search:'Search effects', placeholder:'Search effects', groups:'Effect families', all:'All', none:q=>'No effect matches "'+q+'".', clear:'Clear search', foot:'Click an effect to add it.', enter:'adds the first effect', escape:'closes'};
+const App = () => { const [c,setC] = React.useState('blur');
+  return h('div', {className:'module', style:{width:640, paddingTop:16}}, h(P.CardPicker, {cards, groups:[{id:'color',name:'Color'},{id:'distort',name:'Distort'}], text:words, current:c, onChoose:setC})); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

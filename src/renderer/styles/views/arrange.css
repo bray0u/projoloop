@@ -1,0 +1,720 @@
+.run-tabs-line > .tabs {
+  flex: 1 1 auto;
+  align-self: flex-end;
+}
+
+.arrange-frame {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  margin-top: calc(0px - var(--run-main-gap));
+  padding: var(--space-3) var(--space-4) 0;
+  background: var(--surface);
+  border: 1px solid var(--line-frame);
+  border-top-color: var(--selected);
+  border-radius: 0 var(--radius-l) 0 0;
+}
+
+.arrange-protected {
+  flex: none;
+  margin: 0;
+  color: var(--warning);
+}
+
+.arrange-empty {
+  display: grid;
+  flex: 1 1 auto;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+.arrange-empty p {
+  margin: 0;
+}
+
+.arrange-split {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.arrange-left {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.arrange-scenes {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 220px;
+  padding-left: var(--space-4);
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.arrange-toolbar,
+.arrange-settings {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.arrange-settings .field-group {
+  flex: 0 0 auto;
+}
+
+.arrange-corner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-3);
+}
+
+.arrange-corner .field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrange-corner .field input {
+  width: 9ch;
+}
+
+.arrange-tracks {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.arrange-head,
+.arrange-track {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.arrange-head {
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.arrange-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: var(--space-4);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.arrange-output > h3 {
+  margin: 0;
+  padding: var(--space-3) var(--space-2) var(--space-1);
+}
+
+.arrange-track {
+  height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.track-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 var(--space-3);
+  overflow: hidden;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.track-name:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.track-name:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.track-lane {
+  position: relative;
+  overflow: hidden;
+  background: var(--inset);
+}
+
+.clip {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-width: 4px;
+  padding: 0 var(--space-2) 0 0;
+  overflow: hidden;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  box-shadow: var(--relief-raised);
+  cursor: grab;
+  touch-action: none;
+}
+
+.clip.selected {
+  border-color: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--selected);
+}
+
+.clip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.clip.landing {
+  pointer-events: none;
+  background: color-mix(in srgb, var(--selected) 14%, transparent);
+  border: 1px dashed var(--selected);
+  box-shadow: none;
+}
+
+.clip-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(6px, 33%);
+  cursor: ew-resize;
+}
+
+.clip-edge.start {
+  left: 0;
+}
+
+.clip-edge.end {
+  right: 0;
+}
+
+.clip-edge::after {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  content: '';
+  border-radius: 2px;
+}
+
+.clip-edge.start::after {
+  left: 2px;
+}
+
+.clip-edge.end::after {
+  right: 2px;
+}
+
+.clip-edge:hover::after {
+  background: var(--text);
+}
+
+.clip.resizing-start .clip-edge.start::after,
+.clip.resizing-end .clip-edge.end::after {
+  background: var(--selected);
+}
+
+.clip.moving-from {
+  opacity: 0;
+}
+
+.clip.dragged-from {
+  opacity: 0.35;
+}
+
+.clip.ghost {
+  pointer-events: none;
+}
+
+.clip.ghost.refused {
+  background: color-mix(in srgb, var(--danger) 14%, var(--raised));
+  border: 1px dashed var(--danger);
+  box-shadow: none;
+}
+
+.clip-plus {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  font: 700 12px / 14px var(--font);
+  color: var(--text-on-light);
+  text-align: center;
+  background: var(--selected);
+  border-radius: 50%;
+}
+
+.arrange-tracks.copying,
+.arrange-tracks.copying .clip {
+  cursor: copy;
+}
+
+.arrange-tracks.refusing,
+.arrange-tracks.refusing .clip {
+  cursor: no-drop;
+}
+
+.arrange-tracks:focus {
+  outline: none;
+}
+
+.clip-picture {
+  flex: none;
+  align-self: stretch;
+  width: 28px;
+  background: var(--black);
+}
+
+.clip-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clip.parts {
+  gap: 0;
+  padding: 0;
+}
+
+.clip-face {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  padding-right: var(--space-2);
+  overflow: hidden;
+}
+
+.clip-side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  width: 22px;
+  color: var(--text-muted);
+}
+
+.clip-side.own {
+  color: var(--text);
+}
+
+.clip-side.open {
+  color: var(--text-on-light);
+  background: var(--selected);
+}
+
+.clip-side.start {
+  border-right: 1px solid var(--inset);
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.clip-side.end {
+  margin-left: auto;
+  border-left: 1px solid var(--inset);
+  box-shadow: -1px 0 0 var(--line);
+}
+
+.clip-side.ramp {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 24px;
+}
+
+.clip-side.start.ramp {
+  margin-left: -1px;
+}
+
+.clip-side.end.ramp {
+  margin-right: -1px;
+}
+
+.clip-ramp {
+  position: absolute;
+  top: calc(var(--space-2) + 1px);
+  left: var(--space-1);
+  width: calc(100% - 2 * var(--space-1) - 1px);
+  height: calc(100% - 2 * var(--space-2) - 2px);
+  overflow: visible;
+}
+
+.clip-side.end .clip-ramp {
+  left: calc(var(--space-1) + 1px);
+}
+
+.clip-ramp line {
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.clip-side.kept {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+.clip-side.open.kept {
+  background: var(--selected);
+}
+
+.clip-side-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.clip-side.start .clip-side-zone {
+  right: 0;
+}
+
+.clip-side.end .clip-side-zone {
+  left: 0;
+}
+
+.clip-side-zone::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  content: '';
+}
+
+.clip-side.start .clip-side-zone::after {
+  right: -2px;
+}
+
+.clip-side.end .clip-side-zone::after {
+  left: -2px;
+}
+
+.clip.sizing-start,
+.clip.sizing-end {
+  cursor: ew-resize;
+}
+
+.clip.sizing-start .clip-side.start .clip-side-zone::after,
+.clip.sizing-end .clip-side.end .clip-side-zone::after {
+  background: var(--selected);
+}
+
+.track-lane.sizing {
+  overflow: clip visible;
+}
+
+.side-was {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 0;
+  pointer-events: none;
+  border-left: 1px dashed var(--text-muted);
+}
+
+.side-readout {
+  position: absolute;
+  bottom: calc(100% - 3px);
+  z-index: 3;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.clip-face.bare {
+  padding-left: var(--space-2);
+}
+
+.clip-face.bare .clip-picture {
+  display: none;
+}
+
+.scene-rows {
+  margin: 0;
+  list-style: none;
+}
+
+.scene-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  box-shadow: var(--relief-raised);
+  cursor: grab;
+}
+
+.scene-row-picture {
+  flex: none;
+  width: 44px;
+  height: 26px;
+  overflow: hidden;
+  background: var(--black);
+  border-radius: var(--radius-s);
+}
+
+.scene-row-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arrange-clip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.arrange-stage {
+  position: relative;
+  flex: none;
+  height: var(--stage-height, 240px);
+  overflow: hidden;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.arrange-stage > svg {
+  position: relative;
+  display: block;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage-fill {
+  mix-blend-mode: screen;
+}
+
+.stage-surface {
+  fill: transparent;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  cursor: move;
+}
+
+.stage-surface:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+
+.stage-surface.picked {
+  stroke: var(--selected);
+  stroke-width: 3;
+}
+
+.stage-surface.played {
+  stroke: var(--text);
+  stroke-dasharray: 6 4;
+}
+
+.stage-box {
+  fill: none;
+  stroke: var(--selected);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
+.stage-corner,
+.stage-turn {
+  fill: var(--surface);
+  stroke: var(--selected);
+  stroke-width: 1.5;
+}
+
+.stage-corner {
+  cursor: nwse-resize;
+}
+
+.stage-turn {
+  cursor: grab;
+}
+
+.stage-tag {
+  position: absolute;
+  box-sizing: border-box;
+  max-width: calc(100% - var(--space-2));
+  padding: 1px var(--space-2);
+  overflow: hidden;
+  font-size: var(--text-s);
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+
+.stage-reset {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.stage-tag.picked {
+  font-weight: 600;
+  color: var(--text-on-light);
+  background: var(--selected);
+  border-color: var(--selected);
+}
+
+.arrange-track.picked .track-name {
+  font-weight: 600;
+  color: var(--selected);
+  box-shadow: inset 3px 0 0 var(--selected);
+}
+
+.stage-band {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.stage-border {
+  flex: none;
+  height: 8px;
+  margin-bottom: calc(-1 * var(--space-3));
+  cursor: row-resize;
+  touch-action: none;
+}
+
+.stage-border:hover,
+.stage-border:focus-visible {
+  outline: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center /
+    100% 2px no-repeat;
+}
+
+.arrange-frame.running-frame {
+  border-top-color: var(--line-frame);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
+.running-frame .running-ruler,
+.running-frame .clip,
+.running-frame .track-name {
+  cursor: default;
+}
+
+.running-frame .track-name:hover {
+  background: none;
+}
+
+.running-move {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+}
+
+.running-past {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--now-at);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--inset) 62%, transparent);
+}
+
+.running-frame .running-now {
+  left: var(--now-at);
+}
+
+.running-frame .clip.narrow .clip-side {
+  display: none;
+}
+
+.running-pin {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--now-at) + 2px);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  padding-right: var(--space-2);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.running-frame .clip-waiting {
+  background: color-mix(in srgb, var(--selected) 14%, transparent);
+  border: 1px dashed var(--selected);
+  box-shadow: none;
+}
+
+.running-frame .clip-guess {
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+.running-frame .clip-open {
+  border-right: 0;
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  mask-image: linear-gradient(
+    90deg,
+    var(--black) calc(100% - 96px),
+    transparent
+  );
+}

@@ -1,0 +1,16 @@
+<!-- @dsCard group="Choices" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>LockSwitch</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => { const [locked,setL] = React.useState(true); const [v,setV] = React.useState('Arrangement');
+  return h(P.LockSwitch, {label:'View', locked, lockName:locked?'Editing: Locked':'Editing: Enabled', ask:'Unlock?', value:v, choices:['Arrangement','Preset'], name:x=>x, onLock:()=>setL(true), onUnlock:x=>{setL(false);setV(x)}, onChange:setV}); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

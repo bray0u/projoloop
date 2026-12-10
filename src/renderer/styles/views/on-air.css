@@ -1,0 +1,66 @@
+.btn.on-air-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pad-wide);
+  width: 210px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding-block: 0;
+}
+
+.on-air-action {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-left: var(--pad-wide);
+  font-weight: 500;
+  letter-spacing: 0;
+  /* stylelint-disable-next-line function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  border-left: 1px solid rgb(0 0 0 / 60%);
+}
+
+.btn.on-air-control.live {
+  color: var(--text-on-light);
+  background: var(--live);
+  border-color: var(--live);
+  /* stylelint-disable function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  box-shadow:
+    inset 2px 2px 6px rgb(0 0 0 / 45%),
+    0 0 10px rgb(255 90 60 / 30%);
+  /* stylelint-enable function-disallowed-list */
+}
+
+.btn.blackout-control {
+  width: 132px;
+  padding-inline: 0;
+  font-weight: 700;
+}
+
+.btn.blackout-control.on {
+  color: var(--text-on-light);
+  background: var(--danger);
+  border-color: var(--danger);
+  /* stylelint-disable-next-line function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  box-shadow: inset 2px 2px 6px rgb(0 0 0 / 45%);
+}
+
+:root[data-theme='contrast'] .on-air-action {
+  border-left-color: var(--control-outline);
+}
+
+.beat-bar > .btn.beat-control {
+  margin-right: var(--pad);
+}
+
+.beat-bar > .btn.beat-control + .btn {
+  border-left-color: var(--control-outline);
+}
+
+.on-air-status > .btn.blackout-control {
+  margin-left: var(--pad);
+}
+
+.tray.joined.on-air-status > .btn.blackout-control {
+  border-left-color: var(--danger);
+}

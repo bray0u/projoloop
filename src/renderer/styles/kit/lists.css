@@ -1,0 +1,13 @@
+.rows-tight,
+.rows-loose {
+  display: flex;
+  flex-direction: column;
+}
+
+.rows-tight {
+  gap: 2px;
+}
+
+.rows-loose {
+  gap: var(--space-3);
+}

@@ -1,0 +1,212 @@
+.setting {
+  margin-bottom: var(--space-2);
+}
+
+.setting-row {
+  display: grid;
+  grid-template-columns:
+    var(--label-width) minmax(0, 1fr)
+    auto auto auto auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--control-height);
+}
+
+.setting-row.with-curve {
+  grid-template-columns:
+    var(--label-width) minmax(0, 1fr)
+    auto auto auto auto auto;
+}
+
+.setting-row .choice-buttons .button-slab button {
+  padding-inline: var(--space-2);
+}
+
+.field.field-actions {
+  grid-template-columns: var(--label-width) minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-2);
+}
+
+.setting-switch {
+  display: flex;
+}
+
+.setting-label {
+  flex: 0 0 var(--label-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setting-named {
+  display: flex;
+  flex: 0 0 var(--label-width);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.setting-named > .setting-label,
+.setting-named > label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edited-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  padding: 0;
+  background: var(--line-strong);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.edited-dot:hover {
+  box-shadow: 0 0 0 3px rgb(124 132 144 / 35%);
+}
+
+.edited-dot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.setting-row input[type='range'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.setting-row input[type='text'] {
+  width: 56px;
+  padding: var(--pad) var(--space-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.setting-row .unit-box {
+  width: calc(56px + var(--unit-chars) * 7px + 7px);
+}
+
+.setting-row .unit-box input[type='text'] {
+  width: 100%;
+  padding-right: calc(var(--space-2) + var(--unit-chars) * 7px + 5px);
+}
+
+.setting-row .unit-box .unit {
+  right: var(--space-2);
+}
+
+.setting-switch input[type='checkbox'] {
+  margin: 0 auto 0 0;
+}
+
+.btn.row-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 var(--space-1);
+  color: var(--text-muted);
+}
+
+.btn.row-icon:hover,
+.btn.row-icon[aria-expanded='true'] {
+  color: var(--text);
+  background: var(--raised);
+}
+
+.btn.row-icon.on {
+  border-color: var(--live-value);
+}
+
+.btn.row-icon.on.driving,
+.btn.row-icon.on.driving .glyph {
+  color: var(--live-value);
+}
+
+.row-panel {
+  margin: var(--space-1) 0 var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--text-s);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.row-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.inspector .tab-panel {
+  --live-slot: 76px;
+}
+
+.inspector .tab-panel :is(.row-panel, .field-checks) {
+  --live-slot: 0px;
+}
+
+.inspector .tab-panel :is(.setting-row, .field) {
+  position: relative;
+  padding-right: var(--live-slot);
+}
+
+.live-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.live-track > input[type='range'] {
+  width: 100%;
+}
+
+.live-mark {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 18px;
+  margin: -9px 0 0 -1.5px;
+  background: var(--live-value);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--inset);
+  pointer-events: none;
+}
+
+.live-reading {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: calc(var(--live-slot) - var(--space-2));
+  font: 600 var(--text-s) / 1.2 var(--mono);
+  color: var(--live-value);
+  white-space: nowrap;
+}
+
+.live-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  background: var(--sample);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}

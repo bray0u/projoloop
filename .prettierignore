@@ -1,0 +1,12 @@
+dist/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+docs/
+tasks/
+.codex/
+*.md
+native/link/vendor/
+# Published byte for byte (scripts/design-system/build.mjs).
+scripts/design-system/project/

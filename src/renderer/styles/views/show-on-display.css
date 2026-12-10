@@ -1,0 +1,7 @@
+.show-anchor {
+  position: relative;
+}
+
+.dialog.modal.show-dialog {
+  max-width: 420px;
+}

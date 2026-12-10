@@ -1,0 +1,70 @@
+.button-slab button[aria-pressed='true'],
+.slab .slab-part[aria-pressed='true'],
+.slab .slab-part:has(input:checked),
+.select-list [role='option'][aria-selected='true'] {
+  font-weight: 600;
+  color: var(--selected);
+  background: var(--pressed);
+  box-shadow: var(--relief-held);
+}
+
+.select-list [role='option'][aria-selected='true'] {
+  border-color: var(--selected);
+  box-shadow:
+    var(--relief-held),
+    inset 0 0 0 calc(var(--chosen-line) - 1px) var(--selected);
+}
+
+.select-list [role='option'][aria-selected='true']:hover,
+.select-list [role='option'][aria-selected='true']:focus-visible {
+  background: var(--raised);
+}
+
+.button-slab button[aria-pressed] {
+  padding-inline: var(--pad-wide);
+}
+
+.button-slab button[aria-pressed='true'] {
+  position: relative;
+}
+
+.button-slab button[aria-pressed='true']::before {
+  position: absolute;
+  inset: 0 calc(var(--recess-margin) - 1px);
+  content: '';
+  border: var(--chosen-line) solid var(--selected);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.button-slab button[aria-pressed='true']:first-child::before {
+  left: 0;
+}
+
+.button-slab button[aria-pressed='true']:last-of-type::before {
+  right: 0;
+}
+
+:root[data-theme='contrast'] .button-slab button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 1px var(--inset),
+    var(--relief-held);
+  clip-path: inset(-1px 0);
+}
+
+:root[data-theme='contrast']
+  .button-slab
+  button[aria-pressed='true']:first-child {
+  clip-path: inset(-1px 0 -1px -1px);
+}
+
+:root[data-theme='contrast']
+  .button-slab
+  button[aria-pressed='true']:last-of-type {
+  clip-path: inset(-1px -1px -1px 0);
+}
+
+:root[data-theme='contrast'] .slab .slab-part[aria-pressed='true'],
+:root[data-theme='contrast'] .slab .slab-part:has(input:checked) {
+  box-shadow: var(--relief-held);
+}

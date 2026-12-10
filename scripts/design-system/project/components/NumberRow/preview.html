@@ -1,0 +1,18 @@
+<!-- @dsCard group="Setting rows" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>NumberRow</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => { const [a,setA] = React.useState(0.8); const [b,setB] = React.useState(120); const [c,setC] = React.useState('linear');
+  const icons = h(React.Fragment, null, h(P.RowIcon,{source:'audio',set:false,'aria-label':'React to audio'},h(P.ReactIcon)), h(P.RowIcon,{source:'controller',set:true,'aria-label':'Bind a control'},h(P.BindIcon)), h(P.RowIcon,{source:'timeline',set:false,'aria-label':'Put on the timeline'},h(P.TimelineIcon)));
+  return h('div', {style:{width:520}}, h(P.NumberRow, {label:'Opacity', value:a, range:{min:0,max:1}, scale:100, actions:icons, onCommit:v=>{setA(v);return {ok:true}}}),
+    h(P.NumberRow, {label:'Time (ms)', value:b, range:{min:10,max:2000}, curve:{curve:c,onChange:setC}, actions:icons, onCommit:v=>{setB(v);return {ok:true}}})); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

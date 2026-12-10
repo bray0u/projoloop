@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TabList</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => { const [a,setA] = React.useState('Intro'); const [b,setB] = React.useState('Layer');
+  const tabs = (names, v, set) => names.map(n => h(P.Tab, {key:n, selected:v===n, onSelect:()=>set(n)}, h('span', null, n)));
+  return h('div', {className:'stack', style:{width:460}},
+    h('div', {style:{borderBottom:'1px solid var(--line-frame)'}}, h(P.TabList, {label:'Scenes', size:'large', after:h(P.AddTab,{label:'Add scene'})}, tabs(['Intro','Chorus'], a, setA))),
+    h('div', null, h(P.TabList, {label:'Inspector', size:'small'}, tabs(['Layer','Source','Mask'], b, setB)), h('div', {className:'tab-panel'}, h(P.Hint, null, b + ' settings')))); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

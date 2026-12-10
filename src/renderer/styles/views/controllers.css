@@ -1,0 +1,440 @@
+.controller-lines {
+  margin: 0;
+  padding: 0 0 0 var(--space-3);
+  list-style: none;
+}
+
+.btn.device-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  grid-template-areas: 'state name count';
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: left;
+}
+
+.device-row .state-line {
+  grid-area: state;
+}
+
+.device-name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-count {
+  grid-area: count;
+  font-family: var(--mono);
+  color: var(--text-muted);
+}
+
+.controllers-section {
+  flex: 1;
+}
+
+.controllers-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.controllers-foot .hint {
+  margin: 0;
+}
+
+.controllers-shown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.controller-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.controller-panel > .gamepad-view {
+  flex: 1 1 280px;
+  max-width: 360px;
+}
+
+.controller-panel > .midi-view,
+.controller-panel > .midi-empty {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin: 0;
+}
+
+.controller-about {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.controller-about p {
+  margin: 0;
+}
+
+.controller-name {
+  font-weight: 600;
+}
+
+.controller-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dead-zones,
+.controller-connection {
+  padding: var(--space-3);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--relief-sunk);
+}
+
+.controller-connection .field,
+.controller-connection .field-problem {
+  margin-left: 0;
+}
+
+.controller-remove {
+  margin-top: var(--space-3);
+}
+
+.controllers-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-muted);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.controllers-note.problem {
+  color: var(--danger-text);
+  border-color: var(--danger-line);
+}
+
+.gamepad-view {
+  width: 100%;
+}
+
+.pad-body {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.pad-control circle,
+.pad-control rect {
+  fill: var(--face);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.pad-control text {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--text-muted);
+  pointer-events: none;
+}
+
+.pad-control.bound {
+  cursor: pointer;
+}
+
+.pad-control.bound circle,
+.pad-control.bound rect:not(.fill) {
+  fill: var(--bound);
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.pad-control.bound text {
+  fill: var(--text-on-light);
+}
+
+.pad-control.on circle,
+.pad-control.on rect:not(.fill) {
+  fill: var(--selected);
+}
+
+.pad-control.on text {
+  fill: var(--text-on-light);
+}
+
+.pad-control rect.fill {
+  fill: var(--selected);
+  stroke: none;
+}
+
+.pad-control.stick circle {
+  fill: var(--line-strong);
+  stroke: none;
+}
+
+.pad-control.stick.bound circle {
+  fill: var(--bound);
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.pad-control.stick.on circle {
+  fill: var(--selected);
+}
+
+.pad-control:focus-visible {
+  outline: none;
+}
+
+.pad-control:focus-visible circle,
+.pad-control:focus-visible rect:not(.fill) {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+
+.midi-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.midi-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.midi-group-name {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.midi-pads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 48px);
+  gap: var(--space-2);
+}
+
+.midi-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  background: var(--face);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.midi-dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.midi-dial {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 28px;
+  height: 88px;
+  overflow: hidden;
+  color: var(--text-muted);
+  background: var(--face);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.midi-dial .level,
+.midi-bend .level {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--line-strong);
+}
+
+.midi-dial-name {
+  position: relative;
+  padding-bottom: 2px;
+  font-family: var(--mono);
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  font-size: 10px;
+}
+
+.midi-bend {
+  position: relative;
+  display: block;
+  height: 18px;
+  overflow: hidden;
+  background: var(--face);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.midi-bend .level {
+  top: 0;
+  width: auto;
+}
+
+.midi-pad.bound,
+.midi-dial.bound,
+.midi-bend.bound {
+  color: var(--text);
+  cursor: pointer;
+  border: 2px solid var(--white);
+}
+
+.midi-pad.bound {
+  color: var(--text-on-light);
+  background: var(--bound);
+}
+
+.midi-pad.on {
+  color: var(--text-on-light);
+  background: var(--selected);
+}
+
+.midi-dial.on .level,
+.midi-bend.on .level {
+  background: var(--selected);
+}
+
+.binding-list .section-head {
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.binding-list .section-head .hint {
+  margin: 0;
+}
+
+.binding-rows {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.binding-row {
+  display: grid;
+  grid-template-columns: 96px minmax(160px, 1fr) minmax(110px, auto) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 560px;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.binding-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+}
+
+.binding-row:last-child {
+  border-bottom: 0;
+}
+
+.binding-row.pointed {
+  background: var(--raised);
+  box-shadow: inset 3px 0 0 var(--white);
+}
+
+.binding-row.on {
+  background: var(--raised);
+  box-shadow: inset 3px 0 0 var(--selected);
+}
+
+.binding-row.on .binding-target {
+  font-weight: 600;
+}
+
+.binding-controller {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.binding-problem {
+  display: block;
+  font-size: var(--text-s);
+  font-weight: 400;
+  color: var(--danger-text);
+}
+
+.binding-behavior {
+  color: var(--text-muted);
+}
+
+.btn.binding-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  padding: 0;
+  color: var(--danger-text);
+}
+
+.binding-none {
+  margin: 0;
+  padding: var(--space-5);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.midi-access {
+  margin-top: var(--space-3);
+}
+
+.midi-access p {
+  margin: 0 0 var(--space-2);
+}
+
+.playback-bind .midi-access {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--space-4);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.playback-bind .midi-access p {
+  grid-column: 1;
+  margin: 0;
+}
+
+.playback-bind .midi-access .btn {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}

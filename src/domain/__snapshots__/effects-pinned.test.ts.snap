@@ -1,0 +1,332 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the five effects, as pinned before each effect became its own file > saves a project with every effect back byte for byte 1`] = `
+"{
+  "schemaVersion": 1,
+  "projectId": "00000000-0000-4000-8000-000000000001",
+  "scenes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Scene 1",
+      "layers": [
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "Layer 1",
+          "source": {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "definitionId": "generated.gradient",
+            "definitionVersion": 1,
+            "parameters": {
+              "type": "linear",
+              "stops": [
+                {
+                  "id": "s1",
+                  "position": 0,
+                  "color": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "position": 1,
+                  "color": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "angle": 0,
+              "center": [
+                0.5,
+                0.5
+              ],
+              "radius": 0.5,
+              "repeat": "none"
+            }
+          },
+          "effects": [
+            {
+              "id": "00000000-0000-4000-8000-000000000010",
+              "definitionId": "color.adjustment",
+              "definitionVersion": 1,
+              "bypassed": false,
+              "parameters": {
+                "brightness": 0.25,
+                "contrast": -0.5,
+                "saturation": 1,
+                "gamma": 2.2,
+                "amount": 0.75
+              },
+              "masks": []
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000011",
+              "definitionId": "time.feedback",
+              "definitionVersion": 1,
+              "bypassed": true,
+              "parameters": {
+                "amount": 0.6,
+                "decay": 0.25,
+                "scale": 1.5,
+                "rotation": -90,
+                "drift-x": 0.1,
+                "drift-y": -0.2,
+                "blend": "add"
+              },
+              "masks": []
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000012",
+              "definitionId": "time.trails",
+              "definitionVersion": 1,
+              "bypassed": false,
+              "parameters": {
+                "decay": 0.9,
+                "scale": 0.5,
+                "rotation": 45,
+                "drift-x": 0,
+                "drift-y": 0.3,
+                "blend": "normal"
+              },
+              "masks": []
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000013",
+              "definitionId": "time.freeze",
+              "definitionVersion": 1,
+              "bypassed": false,
+              "parameters": {
+                "frozen": true,
+                "release": 500
+              },
+              "masks": []
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000014",
+              "definitionId": "time.echo",
+              "definitionVersion": 1,
+              "bypassed": false,
+              "parameters": {
+                "delay": 6,
+                "mix": 0.4,
+                "repeat": 0.8,
+                "blend": "lighten"
+              },
+              "masks": []
+            }
+          ],
+          "masks": [],
+          "opacity": 1,
+          "blend": "normal",
+          "fit": "fill",
+          "visible": true,
+          "reactions": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "target": {
+                "owner": "00000000-0000-4000-8000-000000000011",
+                "key": "drift-x"
+              },
+              "signal": "beat",
+              "input": null,
+              "depth": 0.5,
+              "direction": "up",
+              "attack": 10,
+              "hold": 0,
+              "release": 200,
+              "delay": 0,
+              "bars": 1
+            }
+          ]
+        }
+      ],
+      "effects": [],
+      "reactions": [],
+      "timeline": {
+        "cycleBeats": 16,
+        "lanes": [
+          {
+            "target": {
+              "owner": "00000000-0000-4000-8000-000000000013",
+              "key": "frozen"
+            },
+            "points": [
+              {
+                "id": "00000000-0000-4000-8000-000000000030",
+                "beat": 0,
+                "value": true,
+                "shape": "step"
+              }
+            ]
+          },
+          {
+            "target": {
+              "owner": "00000000-0000-4000-8000-000000000014",
+              "key": "delay"
+            },
+            "points": [
+              {
+                "id": "00000000-0000-4000-8000-000000000031",
+                "beat": 0,
+                "value": 3,
+                "shape": "step"
+              }
+            ]
+          },
+          {
+            "target": {
+              "owner": "00000000-0000-4000-8000-000000000010",
+              "key": "bypassed"
+            },
+            "points": [
+              {
+                "id": "00000000-0000-4000-8000-000000000032",
+                "beat": 0,
+                "value": false,
+                "shape": "step"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "media": [],
+  "audioInputs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Main audio",
+      "gain": 0
+    }
+  ],
+  "beatClock": {
+    "source": "manual",
+    "bpm": 120,
+    "input": null,
+    "compensation": 0
+  },
+  "controllers": [],
+  "bindings": [
+    {
+      "id": "00000000-0000-4000-8000-000000000040",
+      "controller": "keyboard",
+      "control": {
+        "type": "key",
+        "code": "KeyA"
+      },
+      "input": "momentary",
+      "encoding": null,
+      "mode": null,
+      "target": {
+        "kind": "switch",
+        "owner": "00000000-0000-4000-8000-000000000013",
+        "key": "frozen"
+      },
+      "behavior": "toggle",
+      "min": 0,
+      "max": 1,
+      "invert": false,
+      "step": 1,
+      "stepEnd": "stop",
+      "stepUp": true,
+      "fixed": 1,
+      "feedback": false
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000041",
+      "controller": "keyboard",
+      "control": {
+        "type": "key",
+        "code": "KeyA"
+      },
+      "input": "momentary",
+      "encoding": null,
+      "mode": null,
+      "target": {
+        "kind": "setting",
+        "owner": "00000000-0000-4000-8000-000000000014",
+        "key": "mix"
+      },
+      "behavior": "fixed",
+      "min": 0,
+      "max": 1,
+      "invert": false,
+      "step": 1,
+      "stepEnd": "stop",
+      "stepUp": true,
+      "fixed": 1,
+      "feedback": false
+    }
+  ],
+  "projectionArrangement": {
+    "outputDestinations": [
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "name": "Output 1",
+        "keepShape": true
+      }
+    ],
+    "mappingSurfaces": [
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "name": "Surface 1",
+        "outputDestinationId": "00000000-0000-4000-8000-000000000006",
+        "corners": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "scene": "00000000-0000-4000-8000-000000000002",
+        "opacity": 1
+      }
+    ],
+    "outputMasks": []
+  },
+  "launchTiming": "bar",
+  "transitions": {
+    "start": {
+      "kind": "cut",
+      "beats": 1,
+      "seconds": 1
+    },
+    "end": {
+      "kind": "cut",
+      "beats": 1,
+      "seconds": 1
+    }
+  },
+  "transitionClock": "beats",
+  "showPresets": [],
+  "auto": {
+    "kinds": [
+      "scenes"
+    ],
+    "surfaces": "together",
+    "order": "in-order",
+    "unit": "bars",
+    "count": 8,
+    "leftOut": []
+  },
+  "arrangements": [],
+  "stagePlaces": []
+}
+"
+`;

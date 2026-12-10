@@ -1,0 +1,427 @@
+.run-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--run-side-width);
+  grid-template-areas: 'main side';
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.run-main {
+  --run-main-gap: var(--space-3);
+
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--run-main-gap);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4) var(--space-5);
+}
+
+.run-tabs-line {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.run-tabs-line > .button-group {
+  box-sizing: border-box;
+  flex: none;
+  height: 34px;
+  margin-bottom: -1px;
+  margin-left: auto;
+}
+
+.run-tabs-line > .button-group button {
+  min-height: 0;
+}
+
+.preset-checks {
+  display: flex;
+  flex: none;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.preset-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.preset-surface {
+  height: auto;
+  padding: var(--space-1) 0;
+}
+
+.preset-lane-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.preset-lane {
+  display: flex;
+  width: max-content;
+}
+
+.preset-cell {
+  display: flex;
+}
+
+.preset-scene {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  height: 32px;
+  min-height: 0;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.preset-scene .clip-side {
+  width: 20px;
+  margin-left: calc(0px - var(--space-2));
+}
+
+.preset-scene.preset-off {
+  color: var(--text-muted);
+}
+
+.preset-lane .preset-scene[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.preset-picture {
+  flex: none;
+  width: 28px;
+  height: 18px;
+  overflow: hidden;
+  background: var(--inset);
+  border-radius: 2px;
+}
+
+.preset-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preset-rows .left-out {
+  opacity: 0.5;
+}
+
+.run-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-3) 0 0;
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+}
+
+.run-side > * {
+  flex: none;
+}
+
+.run-side > :not(.tab-panel) {
+  padding-inline: var(--space-4);
+}
+
+.run-side > .perf-well {
+  margin: 0 var(--space-4) var(--space-3);
+}
+
+.run-side > .tab-panel {
+  flex: 1 1 auto;
+  border-width: 1px 0 0;
+  border-top-color: var(--selected);
+  border-radius: 0;
+}
+
+.run-side .tab-panel .section {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.run-side .tab-panel > * {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.run-side .tab-panel > * + * {
+  margin-top: var(--space-4);
+}
+
+.run-side .tab-panel .hint {
+  margin: 0;
+}
+
+.tab .tab-mark,
+.run-fold .tab-mark {
+  display: inline-flex;
+  color: var(--danger-text);
+}
+
+.run-view > .column-border {
+  grid-area: side;
+  align-self: stretch;
+  justify-self: start;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- an offset of half this part, to center it */
+  margin-left: -4px;
+}
+
+.run-tabs-line > .run-fold {
+  flex: none;
+  align-self: center;
+}
+
+.run-side > .tabs > .btn.btn-tabline.run-fold {
+  flex: none;
+  align-self: flex-end;
+  margin: 0 var(--space-3) var(--space-2) auto;
+}
+
+.run-view.folded {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'main';
+}
+
+.run-view.folded > .run-side {
+  display: none;
+}
+
+.run-view.folded.side-open > .run-side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  width: var(--run-side-width);
+  box-sizing: border-box;
+  box-shadow: var(--shadow);
+}
+
+.health-line.healthy > span {
+  color: var(--ok);
+}
+
+.health-line.warning {
+  color: var(--warning);
+}
+
+.health-line.critical {
+  color: var(--danger-text);
+}
+
+.blackout-control .bind-mark,
+.blackout-control .bound-glyph {
+  margin-left: var(--space-2);
+}
+
+.incident-list,
+.preflight-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile-note {
+  min-height: 1lh;
+  font-size: var(--text-s);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.preset-pads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: start;
+  margin: 0;
+  list-style: none;
+}
+
+.preset-pads:empty {
+  display: none;
+}
+
+.preset-pads.slab > :last-child {
+  grid-column: span var(--last-span, 1);
+}
+
+.preset-pad-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+}
+
+.slab .preset-pad-cell > .slab-part:not(:last-child) {
+  --slab-b: 4px;
+  --slab-br: 0;
+  --slab-bl: 0;
+}
+
+.preset-pads.slab {
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.slab .preset-pad-cell > .slab-part:first-child {
+  flex: 1;
+}
+
+.preset-pad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-l);
+  font-weight: 600;
+  text-align: left;
+}
+
+.preset-pad .tile-note {
+  grid-column: 1 / -1;
+}
+
+.pad-name {
+  overflow-wrap: anywhere;
+}
+
+.preset-pad.waiting .tile-note {
+  color: var(--text);
+}
+
+.preset-pad.invalid {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.preset-add {
+  display: flex;
+  justify-content: center;
+  font-weight: 400;
+}
+
+.preflight-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.preflight-result.critical {
+  color: var(--danger-text);
+}
+
+.preflight-result.warning {
+  color: var(--warning);
+}
+
+.preflight-result.advisory,
+.preflight-result.healthy {
+  color: var(--text-muted);
+}
+
+.diag-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.diag-list dt {
+  color: var(--text-muted);
+}
+
+.diag-list dd {
+  margin: 0;
+}
+
+.diag-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diag-list .input-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+}
+
+.run-view .target-bindings {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.auto-pad .pad-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--live-value);
+}
+
+.run-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auto-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--inset);
+  border-radius: var(--radius);
+}
+
+.auto-setup fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.auto-setup fieldset:disabled {
+  opacity: 0.55;
+}
+
+.auto-includes {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.auto-includes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auto-includes .field-check {
+  margin: 0;
+}

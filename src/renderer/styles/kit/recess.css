@@ -1,0 +1,16 @@
+.btn.recessed,
+.btn-primary.recessed,
+.btn-danger.recessed,
+.button-group,
+.tray,
+.slab,
+.rows-recess {
+  background: var(--inset);
+  border: 1px solid var(--line);
+  box-shadow: var(--relief-sunk);
+}
+
+.rows-recess {
+  padding: var(--space-2);
+  border-radius: var(--radius-s);
+}

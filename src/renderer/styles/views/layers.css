@@ -1,0 +1,229 @@
+.layers-column,
+.layers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.layers-stack {
+  flex: 1;
+}
+
+.layers-stack > .layers-panel {
+  flex: 1;
+}
+
+.scene-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.scene-tools > .scene-title {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.scene-effects > .effect-tray > ul {
+  margin: 0;
+}
+
+.panel .layer-tree {
+  margin-bottom: var(--space-3);
+}
+
+.panel .layer-tree > .layer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  background: var(--face);
+  border: 1px solid var(--control-outline);
+  border-radius: var(--radius-module);
+  /* stylelint-disable function-disallowed-list -- a shade of this part's own relief or glow: no token */
+  box-shadow:
+    -1px -1px 2px rgb(255 255 255 / 8%),
+    2px 2px 5px rgb(0 0 0 / 55%),
+    inset 1px 1px 0 rgb(255 255 255 / 12%);
+  /* stylelint-enable function-disallowed-list */
+}
+
+.effect-tray {
+  overflow: hidden;
+  background: var(--pressed);
+  border-radius: var(--radius-l);
+  box-shadow: var(--relief-sunk);
+}
+
+.panel .effect-tray ul {
+  margin: 0;
+  padding: 0;
+}
+
+.panel .effect-tray li {
+  margin: 0;
+  border-bottom: 1px solid var(--face);
+}
+
+.layer-line,
+.effect-tray .tree-row,
+.tray-foot {
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 0 var(--space-2);
+}
+
+.tray-foot {
+  display: flex;
+  align-items: center;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  padding-left: 52px;
+}
+
+.row-name.layer-name {
+  display: flex;
+  white-space: pre;
+}
+
+.row-layer {
+  flex: 0 1 auto;
+  min-width: 3ch;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.row-kind {
+  flex: 0 9999 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+
+.row[aria-pressed='true'] .row-kind {
+  color: color-mix(in srgb, var(--selected) 70%, var(--text-muted));
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tree-row .row {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.tree-row .row svg {
+  flex: none;
+}
+
+.row-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row.off:not([aria-pressed='true']) {
+  color: var(--text-muted);
+}
+
+.link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.offset-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.offset-row .field-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.linked-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.btn.dot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 50%;
+}
+
+.btn.dot[aria-pressed='false'] {
+  color: var(--text-muted);
+}
+
+.btn.dot[aria-pressed='true'] {
+  color: inherit;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: inherit;
+}
+
+:is(.layer-tree, .scene-effects) .drop-before,
+:is(.layer-tree, .scene-effects) .drop-after {
+  position: relative;
+}
+
+:is(.layer-tree, .scene-effects) .drop-before::before,
+:is(.layer-tree, .scene-effects) .drop-after::after {
+  position: absolute;
+  right: var(--space-1);
+  left: var(--space-1);
+  z-index: 1;
+  height: 3px;
+  pointer-events: none;
+  content: '';
+  background: var(--focus);
+  border-radius: 2px;
+}
+
+:is(.layer-tree, .scene-effects) .drop-before::before {
+  top: 0;
+}
+
+:is(.layer-tree, .scene-effects) .drop-after::after {
+  bottom: 0;
+}
+
+.layer-tree > .drop-before::before {
+  top: -6px;
+}
+
+.layer-tree > .drop-after::after {
+  bottom: -6px;
+}
+
+:is(.layer-tree, .scene-effects) .dragging {
+  opacity: 0.45;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+}

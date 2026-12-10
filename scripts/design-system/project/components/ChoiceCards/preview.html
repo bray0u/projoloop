@@ -1,0 +1,17 @@
+<!-- @dsCard group="Choices" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChoiceCards</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const cards = {standard:{sampleClass:'theme-sample-standard', name:'Standard', about:'Controls stand out by relief.'}, contrast:{sampleClass:'theme-sample-contrast', name:'High contrast', about:'A line on every control.'}};
+const App = () => { const [v,setV] = React.useState('standard');
+  return h('div', {style:{width:440}}, h('h4', {id:'t', className:'visually-hidden'}, 'Theme'), h(P.ChoiceCards, {name:'theme', labelledBy:'t', choices:['standard','contrast'], chosen:v, onChoose:setV, card:x=>({...cards[x], sample:h(P.Button,{tabIndex:-1},'Button')})})); };
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

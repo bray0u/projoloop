@@ -1,0 +1,17 @@
+.meter-groove {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-groove);
+  box-shadow: var(--relief-sunk);
+}
+
+.meter-groove b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--selected);
+}

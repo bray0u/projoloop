@@ -1,0 +1,14 @@
+{
+  "why": {
+    "projoloop/own-tags": "A tag styled under no class of the view: a leak into other views.",
+    "projoloop/own-classes": "A class styled in two view sheets.",
+    "projoloop/kit-look": "A view rule that changes a kit part's look. Left: each needs a kit option and a look at its screen.",
+    "color-no-hex": "A raw color. Left: most have no token, and High contrast must be compared for each.",
+    "color-named": "As color-no-hex.",
+    "function-disallowed-list": "A raw rgb() color. As color-no-hex.",
+    "declaration-property-value-disallowed-list": "A raw size with no token near it (24 px and more, a negative offset, a corner).",
+    "comment-pattern": "A comment that is not a stylelint-disable or -enable: none in the code (AGENTS.md, Comments).",
+    "--report-descriptionless-disables": "A stylelint-disable with no reason after --."
+  },
+  "sheets": {}
+}

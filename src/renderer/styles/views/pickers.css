@@ -1,0 +1,79 @@
+.art-transform {
+  background: linear-gradient(135deg, #3a3320 0 50%, #f6c453 50% 100%);
+}
+
+.art-color {
+  background: linear-gradient(
+    90deg,
+    #f0625a,
+    #f2c230,
+    #6cc04a,
+    #5aa2f2,
+    #a47cf2
+  );
+}
+
+.art-distort {
+  background: repeating-radial-gradient(
+    circle at 30% 50%,
+    #1e2a3a 0 6px,
+    #58708f 6px 9px
+  );
+}
+
+.art-mask {
+  background: radial-gradient(circle at 50% 50%, #f3f0e8 0 30%, #15171b 31%);
+}
+
+.art-mix {
+  background: linear-gradient(90deg, #ff7a45 0 55%, #5aa2f2 55%);
+}
+
+.art-time {
+  background: linear-gradient(
+    90deg,
+    #15171b 0%,
+    #3d4654 35%,
+    #8793a3 70%,
+    #f3f0e8 100%
+  );
+}
+
+.art-media {
+  background:
+    linear-gradient(135deg, transparent 0 62%, #6cc04a 62% 100%),
+    linear-gradient(200deg, #5aa2f2 0 55%, #1e2a3a 55%);
+}
+
+.art-capture {
+  background: radial-gradient(
+    circle at 50% 50%,
+    #15171b 0 16%,
+    #8793a3 17% 30%,
+    #15171b 31% 44%,
+    #3d4654 45%
+  );
+}
+
+.art-generated {
+  background: linear-gradient(90deg, #15171b, #f3f0e8);
+}
+
+.blend-art,
+.blend-thumb {
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.blend-art {
+  width: 100%;
+  height: 100%;
+}
+
+.blend-thumb {
+  flex: none;
+  width: 40px;
+  height: 20px;
+  border-radius: 3px;
+}

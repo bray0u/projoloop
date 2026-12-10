@@ -1,0 +1,120 @@
+.remote {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  font-family: var(--font);
+  font-size: var(--text-m);
+}
+
+.remote-head {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--pad-wide);
+  padding: var(--space-4);
+  padding-top: max(var(--space-4), env(safe-area-inset-top));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.remote-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.remote-name {
+  overflow: hidden;
+  font: 700 var(--text-l) var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-air {
+  flex: none;
+  padding: var(--space-1) var(--pad-wide);
+  font-size: var(--text-s);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+
+.remote-air.live {
+  color: var(--text-on-light);
+  background: var(--live);
+  border-color: var(--live);
+}
+
+.remote-air.lost {
+  letter-spacing: 0;
+  color: var(--danger-text);
+  border-color: currentcolor;
+}
+
+.btn.remote-blackout {
+  width: 100%;
+  min-height: 52px;
+  font-size: var(--text-l);
+}
+
+.btn.remote-blackout.armed {
+  color: var(--danger-text);
+  border: 2px dashed var(--danger);
+}
+
+.remote-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  padding: var(--space-4);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.remote-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.btn.remote-pad {
+  min-height: 72px;
+}
+
+.remote.lost .remote-body,
+.remote.lost .remote-blackout {
+  opacity: 0.4;
+}
+
+.remote-mouse-pad {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  touch-action: none;
+  background: var(--inset);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.remote-mouse-dot {
+  position: absolute;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  background: var(--selected);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.remote-mouse-dot.held {
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--selected) 25%, transparent);
+}

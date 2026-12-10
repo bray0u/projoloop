@@ -1,0 +1,28 @@
+.dialog.modal.keys-sheet {
+  max-width: 660px;
+}
+
+.keys-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.keys-line {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.keys-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+
+.keys-word {
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}

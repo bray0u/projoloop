@@ -1,0 +1,163 @@
+.button-group {
+  display: inline-flex;
+  flex: none;
+  padding: var(--recess-margin);
+  border-radius: var(--radius-pill);
+}
+
+.button-slab {
+  display: inline-flex;
+  background: var(--face);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 0 0 1px var(--control-outline),
+    var(--relief-raised);
+}
+
+.button-group.wraps {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--radius-slab);
+}
+
+.button-group.wraps .button-slab {
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-slab-part);
+}
+
+.button-group.wraps .button-slab button {
+  flex: 1 1 auto;
+  min-height: 27px;
+  margin: -1px 0 0 -1px;
+  border-top: 1px solid rgb(0 0 0 / 60%);
+  border-left: 1px solid rgb(0 0 0 / 60%);
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 11%);
+}
+
+.button-group.wraps .button-slab button:active {
+  box-shadow: var(--relief-held);
+}
+
+:root[data-theme='contrast'] .button-group.wraps .button-slab button {
+  border-color: var(--control-outline);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .button-slab {
+    outline: 1px solid transparent;
+  }
+}
+
+.button-slab button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 26px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.button-slab button ~ button {
+  border-left: 1px solid rgb(0 0 0 / 60%);
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 11%);
+}
+
+:root[data-theme='contrast'] .button-slab button ~ button {
+  border-left-color: var(--control-outline);
+  box-shadow: none;
+}
+
+.button-slab button:first-child {
+  padding-left: var(--pad-wide);
+  border-top-left-radius: var(--radius-pill);
+  border-bottom-left-radius: var(--radius-pill);
+}
+
+.button-slab button:last-of-type {
+  padding-right: var(--pad-wide);
+  border-top-right-radius: var(--radius-pill);
+  border-bottom-right-radius: var(--radius-pill);
+}
+
+.button-slab button:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.button-slab button:active {
+  background: var(--pressed);
+  box-shadow: var(--relief-held);
+}
+
+.button-slab button.danger {
+  color: var(--danger-text);
+}
+
+.button-slab button.lit {
+  color: var(--selected);
+}
+
+.button-slab button.done {
+  color: var(--ok);
+}
+
+.button-slab button.add {
+  color: var(--ok);
+}
+
+.button-slab button.armed,
+.button-slab button.armed:hover,
+.btn.two-click.armed .btn-face {
+  color: var(--bg);
+  background: var(--danger);
+}
+
+.btn.two-click.armed .btn-face {
+  border-color: var(--danger);
+}
+
+.button-slab button.asking,
+.button-slab button.asking:hover {
+  min-width: 11ch;
+  color: var(--text-on-light);
+  background: var(--selected);
+}
+
+.btn.two-click.armed.confirm .btn-face {
+  color: var(--text-on-light);
+  background: var(--main-face);
+  border-color: var(--main-face);
+}
+
+.btn.two-click .btn-face {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.btn.two-click .btn-face > span {
+  grid-area: 1 / 1;
+}
+
+.btn.two-click .btn-face > span[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.button-slab button[aria-disabled='true'] {
+  color: color-mix(in srgb, var(--text) 42%, transparent);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.button-slab button:focus-visible {
+  position: relative;
+  outline-offset: -3px;
+}

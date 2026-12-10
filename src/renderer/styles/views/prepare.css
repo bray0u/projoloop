@@ -1,0 +1,131 @@
+.prepare {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.scene-bar {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: var(--space-3) var(--space-5) 0;
+}
+
+.scene-rename {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.scene-rename input {
+  width: 18ch;
+}
+
+.scene-rename .field-problem {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.scene-frame {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 0;
+  border-top: 1px solid var(--selected);
+  border-radius: 0;
+  box-shadow: var(--relief-module);
+}
+
+.scene-frame > .scene-view {
+  --surface: var(--surface-inner);
+  --raised: var(--raised-inner);
+
+  --view-side: 0px;
+  --view-bottom: 0px;
+
+  padding-top: 0;
+}
+
+.scene-frame > .scene-view > :not(.btn),
+.scene-frame > .scene-view > .layers-column .layers-panel,
+.scene-frame .scene-side > :last-child {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.scene-frame > .scene-view > .column-border {
+  top: 0;
+}
+
+.scene-frame > .scene-view > .panel.inspector,
+.scene-frame .scene-side > :first-child {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.scene-frame > .scene-view > .layers-column .panel {
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.scene-frame .scene-side > * {
+  border-right: 0;
+  border-top-right-radius: 0;
+}
+
+.scene-frame > .scene-view > .panel.inspector {
+  padding: var(--space-4) 0 0;
+}
+
+.scene-frame > .scene-view > .panel.inspector > :not(.tab-panel) {
+  padding-inline: var(--space-4);
+}
+
+.scene-frame > .scene-view > .panel.inspector > .tab-panel {
+  border-width: 1px 0 0;
+  border-top-color: var(--selected);
+  border-radius: 0;
+}
+
+.scene-frame > .scene-view.folded .btn.layers-toggle {
+  margin-left: var(--space-4);
+}
+
+.scene-frame > .scene-view.folded.layers-open > .layers-column > .layers-stack {
+  bottom: 0;
+  left: 0;
+}
+
+.scene-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.scene-title > .btn,
+.scene-title > .button-group {
+  flex: none;
+}
+
+.follow .btn-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.follow .btn-face svg {
+  flex: none;
+}
+
+.follow.paused .btn-face svg {
+  color: var(--warning);
+}

@@ -1,0 +1,72 @@
+.perf-strip {
+  display: flex;
+}
+
+.preview-well .perf-strip {
+  margin-top: var(--space-2);
+}
+
+.perf-well {
+  padding: var(--space-2) var(--space-3);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--relief-sunk);
+}
+
+.perf-strip .perf-open {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pad-wide);
+  height: 34px;
+  padding: 0 2px;
+}
+
+.perf-graph {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 28px;
+}
+
+.perf-readings {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 var(--space-4);
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.perf-readings b {
+  display: inline-block;
+  width: 5.4ch;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.perf-readings b.perf-gpu {
+  color: var(--part-gpu);
+}
+
+.perf-readings b.perf-cpu {
+  color: var(--part-prepare);
+}
+
+.perf-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.perf-fits {
+  min-width: 52px;
+}

@@ -1,0 +1,237 @@
+.start {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.start-top {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-5);
+}
+
+.start-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  gap: 28px;
+  width: 100%;
+  max-width: 1080px;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  padding: var(--space-5) 24px 24px;
+  overflow: auto;
+}
+
+.start-identity {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.start h1 {
+  margin: 0;
+  font-family: var(--display);
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.start-tagline {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-m);
+  color: var(--text-muted);
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pad-wide);
+}
+
+.start-actions .keycaps {
+  margin-left: var(--space-2);
+}
+
+.keycaps {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.start-stopped {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pad-wide) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 2px solid var(--live);
+  border-radius: var(--radius-l);
+}
+
+.start-stopped-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.start-stopped h2 {
+  margin: 0;
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.start-stopped p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.start-stopped-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.start-recents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad-wide);
+}
+
+.recent-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+button.recent-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.recent-card:hover {
+  background: var(--raised);
+  border-color: var(--line-strong);
+}
+
+button.recent-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.recent-card.missing {
+  border: 1px dashed var(--line-strong);
+}
+
+.recent-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  background: var(--inset);
+}
+
+.recent-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recent-card.missing .recent-picture {
+  opacity: 0.3;
+}
+
+.recent-initial {
+  font: 700 36px var(--display);
+  color: var(--text-muted);
+}
+
+.recent-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--pad-wide) var(--space-4) var(--space-4);
+}
+
+.recent-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.recent-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- this part's own size: no token on the scale */
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-card.missing .recent-name {
+  color: var(--text-muted);
+}
+
+.recent-when {
+  flex: none;
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}
+
+.recent-folder {
+  font: var(--text-s) var(--mono);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.recent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.recent-missing {
+  font-weight: 600;
+  color: var(--live);
+}
+
+.start-recents-note {
+  min-height: 18px;
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--text-muted);
+}

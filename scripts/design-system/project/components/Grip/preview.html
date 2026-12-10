@@ -1,0 +1,15 @@
+<!-- @dsCard group="Text and help" height=80 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Grip</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const App = () => h('div', {className:'row'}, h(P.Grip, {label:'Move Sky', tip:'Ctrl+drag: copy. Ctrl+C: copy. Ctrl+X: cut. Ctrl+V: paste. Ctrl+D: duplicate. Delete: delete. Alt+Up, Alt+Down: move. Alt+Home, Alt+End: to the top, to the bottom.'}), h('span', null, 'Sky'));
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

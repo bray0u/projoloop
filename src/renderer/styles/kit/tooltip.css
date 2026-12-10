@@ -1,0 +1,13 @@
+.tooltip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 320px;
+  padding: 5px 9px;
+  font: 500 var(--text-s) var(--font);
+  color: var(--text);
+  white-space: pre-line;
+  pointer-events: none;
+  background: var(--inset);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}

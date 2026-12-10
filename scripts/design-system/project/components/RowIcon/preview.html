@@ -1,0 +1,16 @@
+<!-- @dsCard group="Setting rows" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RowIcon</title>
+<style>body{margin:0;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = window.Projoloop, h = React.createElement;
+const I = (set, label) => h(P.RowIcon,{source:'audio',set,'aria-label':label},h(P.ReactIcon));
+const App = () => h('div', {className:'row'}, I(false,'Not set'), I(true,'Set'), h(P.DrivingRow, {value:['audio']}, I(true,'Driving the value')));
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--head-height);
+  margin: 0 0 var(--space-3);
+}
+
+.btn.add,
+.btn.add.recessed {
+  color: var(--ok);
+}
+
+.btn.add-under {
+  min-height: 26px;
+  margin: 0;
+  padding: 2px var(--space-3);
+  font-size: var(--text-m);
+  border: 1px dashed var(--line);
+}
+
+.grip {
+  flex: none;
+  width: 16px;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  line-height: 26px;
+  letter-spacing: -3px;
+  text-align: center;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  cursor: grab;
+}
+
+.grip:active {
+  cursor: grabbing;
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.one-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sentence {
+  margin: var(--space-4) 0;
+}
