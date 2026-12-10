@@ -67,6 +67,21 @@ Every feature, with its settings and limits: [Features](docs/features/README.md)
 - Windows only for now. The code is written to run on macOS too, but it has never been built or run on a Mac, and there is no macOS download.
 - Hardware tried: an Intel Iris Xe laptop, a desktop with an NVIDIA GeForce GTX 1080 Ti, and a Logitech C920 webcam. Other graphics cards, cameras, and controllers are untested.
 
+## Coming next
+
+A selection, in no fixed order and with no dates:
+
+- **More effects.**
+- **More masks.**
+- **Render to video:** play an arrangement into a video file.
+- **More meters:** a beat clock in 3/4, 6/8 and other meters, not only 4/4.
+- **One app's sound:** react to the audio of a single Windows app instead of the whole system.
+- **Your own keys:** change the app's keyboard shortcuts.
+- **Presets in the project:** save effect presets and saved shaders with the project, so they move with it to another computer.
+- **Move masks:** move or copy a mask to another layer.
+- **Smoother second screen:** a 144 Hz main screen no longer makes a 60 Hz output judder.
+- **Steadier OSC:** a flood of OSC messages no longer slows the show.
+
 ## Feedback
 
 Bug reports and ideas are welcome as issues. Pull requests are not taken for now.
